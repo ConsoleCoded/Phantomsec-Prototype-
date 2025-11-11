@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Agent 1</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+</head>
+<body>
+  <h2>Agent 1 Console</h2>
+  <pre id="log"></pre>
+  <script>
+    const log = msg => document.getElementById("log").textContent += msg + "\n";
+
+    const connection = new signalR.HubConnectionBuilder()
+      .withUrl("http://localhost:5152/vlanhub")
+      .build();
+
+    connection.on("AssignedIp", ip => log("Assigned IP: " + ip));
+    connection.on("ReceivePacket", pkt =>
+      log(`📨 From ${pkt.From}: ${pkt.Payload}`));
+    connection.on("Delivered", ip => log(`✅ Delivered to ${ip}`));
+
+    connection.start().then(() => {
+      log("Connected to Virtual LAN");
+      connection.invoke("RegisterAgent", "agent1", "PC-One");
+    });
+
+    // Send test message after 5 seconds
+    setTimeout(() => {
+      connection.invoke("SendPacket", "10.0.0.2", "Hello from Agent 1!");
+    }, 5000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Visual Studio / .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.dll
+*.pdb
+*.cache
+
+# Node / frontend
+node_modules/
+
+# Logs and temp
+*.log
+*.tmp
+
+# Databases and secrets
+*.db
+Certificates/
+appsettings.Development.json
+appsettings.*.json
+*.pem
+*.key
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
